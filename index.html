@@ -311,6 +311,51 @@ details.method summary{cursor:pointer}
 .gate-card .err{color:var(--bad);font-size:13px;min-height:18px;margin-top:10px}
 :root[data-look="cinema"] .gate-card{background:linear-gradient(170deg,#141A27,#0E131D);border-top-color:var(--gold)}
 :root[data-look="cinema"] .mark b{color:var(--gold)}
+
+/* MED_ED_UI_20261202 */
+/* Карточки курсантов и сравнение изделий */
+.head #asof{margin:0 0 .45rem;line-height:1.55}
+.head #asof b{display:inline;white-space:nowrap;margin-right:.65rem}
+.eof-finder{display:grid;grid-template-columns:1fr minmax(260px,1fr);align-items:end;gap:16px 32px;padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-inline-start:4px solid var(--gold,var(--arx));background:var(--panel);border-radius:12px;margin:0 0 16px}
+:root[data-look=cinema] .eof-finder{background:linear-gradient(110deg,#202c40,#141d2a 64%,#182132)}
+.eof-finder h1{font-family:var(--f-display,inherit);font-size:clamp(26px,3.8vw,42px);line-height:1.09;letter-spacing:-.02em;color:var(--ink);margin:0}
+.eof-finder label,.eof-compare label{display:block;color:var(--muted);font-size:13px;font-weight:600;margin-bottom:6px}
+.eof-search{display:flex;gap:8px;align-items:stretch}
+.eof-search input,.eof-controls input,.eof-controls select{width:100%;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:7px;color:var(--ink);font:inherit;padding:9px 11px;min-height:42px}
+.eof-search input{flex:1}
+.eof-search button{border:0;border-radius:7px;background:var(--arx);color:white;min-height:42px;padding:0 18px;font:inherit;font-weight:650;cursor:pointer}
+:root[data-look=cinema] .eof-search button{background:var(--gold);color:#191713}
+.eof-search input:focus-visible,.eof-search button:focus-visible,.eof-compare :focus-visible{outline:2px solid var(--arx);outline-offset:2px}
+#kpis-home,#kpis{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+:is(#kpis-home,#kpis)>.kpi{grid-column:span 4;min-width:0}
+:is(#kpis-home,#kpis)>.kpi:nth-child(-n+2){grid-column:span 2}
+:is(#kpis-home,#kpis) .v{display:flex;align-items:baseline;gap:3px 6px;flex-wrap:wrap;overflow-wrap:normal}
+:is(#kpis-home,#kpis) .v :is(.num,.delta){white-space:nowrap}
+.eof-compare h3{margin-bottom:5px}
+.eof-period{line-height:1.5;color:var(--muted);margin:0 0 12px}
+.eof-controls{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:10px;align-items:end}
+.eof-controls label{font-weight:500;margin:0}
+.eof-controls label>*{display:block;margin-top:4px}
+.eof-tablewrap{overflow-x:auto;margin:8px 0}
+.eof-tablewrap table{width:100%;border-collapse:collapse;font-size:13px;color:var(--ink)}
+.eof-tablewrap :is(th,td){padding:8px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.eof-tablewrap thead th{color:var(--muted);font-weight:600}
+.eof-tablewrap :is(th,td):first-child{text-align:left;overflow-wrap:anywhere;width:51%}
+.eof-tablewrap .up{color:var(--good)}.eof-tablewrap .down{color:var(--bad)}
+.eof-count{font-size:12px;color:var(--muted);margin:12px 0 0}
+@media(max-width:900px){
+  :is(#kpis-home,#kpis){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#kpis-home,#kpis)>.kpi,:is(#kpis-home,#kpis)>.kpi:nth-child(-n+2){grid-column:span 1}
+  :is(#kpis-home,#kpis)>.kpi:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:660px){
+  .eof-finder{grid-template-columns:minmax(0,1fr);gap:14px}
+  .eof-controls{grid-template-columns:1fr 1fr}.eof-controls label:first-child{grid-column:1/-1}
+  .eof-tablewrap table{min-width:450px}
+  :is(#kpis-home,#kpis)>.kpi:nth-child(3),:is(#kpis-home,#kpis)>.kpi:nth-child(4){grid-column:1/-1}
+  .head{flex-wrap:wrap;row-gap:8px}.head .r{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.kpi,.card,.ccard,dialog[open]{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="gate">
   <form class="gate-card" id="gateForm">
@@ -337,6 +382,13 @@ details.method summary{cursor:pointer}
   </header>
 
   <section id="home">
+<div class="eof-finder pii-hide">
+  <h1>Картотека курсантов</h1>
+  <form role="search" id="eof-finder" aria-label="Поиск по всем курсам">
+    <label for="eof-query">Найти врача или клинику</label>
+    <div class="eof-search"><input type="search" id="eof-query" autocomplete="off" placeholder="Фамилия, клиника, город или ИНН"><button type="submit">Найти</button></div>
+  </form>
+</div>
     <div class="kpis" id="kpis-home"></div>
     <div class="hrow"><h2 class="h2">Курсы</h2><span class="note" id="home-note"></span><button type="button" class="btn ghost" id="all-btn">Все курсанты</button></div>
     <div class="grid" id="cgrid"></div>
@@ -565,6 +617,7 @@ function render() {
   $('#grid').innerHTML = list.length ? list.map((t, i) => card(t).replace('<button type="button" class="card', `<button type="button" style="--i:${i}" class="card`)).join('') : '<div class="empty">Никого не найдено. Сбросьте фильтры.</div>';
 }
 function showHome() {
+  eofBindFinder();
   state.view = 'home'; $('#home').hidden = false; $('#courseview').hidden = true; render();
   try { history.replaceState(null, '', '#'); } catch (e) {}
   window.scrollTo({top: 0});
@@ -621,7 +674,7 @@ function monthly(t) {
   t.parts.forEach((p, q) => { const k = mIdx(p.date); if (k >= 0) { const x = L + k*bw; out += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Tp}" y2="${H-B}" stroke="var(--ink)" stroke-width="${p.own?2:1}" ${p.own?'':'stroke-dasharray="3 3" opacity=".6"'}/><text x="${(x+3).toFixed(1)}" y="${Tp+ph-4-(q%3)*12}" font-size="10" font-weight="${p.own?'600':'400'}" fill="var(--ink)">${p.type.toLowerCase()} ${p.date.slice(0,7).split('-').reverse().join('.')}</text>`; } });
   return out + '</svg><div class="tip" id="tip"></div>';
 }
-function history(t) {
+function renderHistory(t) {
   const d = t.data, ys = d.years; if (!ys.length) return '';
   const col = n => BRAND_COLOR[n] || 'var(--other)';
   const allB = {}; for (const r of ys) for (const [n, v] of r.brands) allB[n] = (allB[n] || 0) + v;
@@ -846,6 +899,98 @@ function openAuctions(id) {
   try { history.replaceState(null, '', '#a' + id); } catch (e) {}
 }
 
+function eofBindFinder() {
+  const form = $('#eof-finder');
+  form.onsubmit = event => {
+    event.preventDefault();
+    const query = $('#eof-query').value.trim();
+    Object.assign(state, {q:query, type:'', group:'', flag:'', sort:'new'});
+    $('#q').value = query;
+    $('#f-type').value = ''; $('#f-group').value = ''; $('#f-sort').value = 'new';
+    showCourse('');
+    $('#q').focus();
+  };
+}
+function eofName(value) {
+  return String(value || '').trim().replace(/\s+/gu, ' ').toLocaleLowerCase('ru').replace(/ё/g,'е');
+}
+function eofAnniversary(iso, offset) {
+  const [year, month, day] = iso.split('-').map(Number);
+  const last = new Date(Date.UTC(year + offset, month, 0)).getUTCDate();
+  return new Date(Date.UTC(year + offset, month - 1, Math.min(last,day))).toISOString().slice(0,10);
+}
+function eofProducts(records, date, cutoff) {
+  const products = new Map();
+  const start = eofAnniversary(date,-1), end = eofAnniversary(date,1);
+  for (const record of records) {
+    if (!record.stitch || record.st !== 'контракт' || !record.d || record.d < start || record.d >= end || (cutoff && record.d > cutoff)) continue;
+    const side = record.d < date ? 'before' : 'after';
+    const seen = new Set();
+    for (const item of record.items || []) {
+      if (!Array.isArray(item)) continue;
+      const [name, amount] = item, key = eofName(name);
+      if (!key) continue;
+      if (!products.has(key)) products.set(key, {key, name:String(name).trim(), before:{sum:0, records:0, missing:false}, after:{sum:0, records:0, missing:false}});
+      const bucket = products.get(key)[side];
+      if (!seen.has(key)) bucket.records++;
+      seen.add(key);
+      if (Number.isFinite(amount)) bucket.sum += amount;
+      else bucket.missing = true;
+    }
+  }
+  return [...products.values()];
+}
+function eofShowProducts(t) {
+  const d = t.data;
+  if (!d || !Array.isArray(d.purch) || !/^\d{4}-\d{2}-\d{2}$/.test(t.date)) return;
+  const panel = document.createElement('section');
+  panel.className = 'sec pii-hide eof-compare';
+  const details = $('#dlg-body .two');
+  if (details) details.after(panel); else $('#dlg-body').append(panel);
+  const cutoff = [D.asof.mdpro, D.asof.tp].filter(Boolean).sort().pop();
+  const products = eofProducts(d.purch,t.date,cutoff);
+  const partial = cutoff && cutoff < eofAnniversary(t.date,1);
+  panel.innerHTML = `<h3>Изделия до и после курса</h3><p class="eof-period">Контракты клиники за 12 месяцев до и 12 месяцев после ${dLabel(t.date)}. ${partial ? `Период после курса ещё неполный. Данные по ${dLabel(cutoff)}.` : ''}</p>`;
+  if (!products.length) {
+    panel.insertAdjacentHTML('beforeend','<p class="note">В этих периодах нет контрактов с указанными наименованиями изделий.</p>');
+    return;
+  }
+  panel.insertAdjacentHTML('beforeend',`<div class="eof-controls"><label>Изделие<input type="search" data-find placeholder="Поиск по наименованию"></label><label>Показать<select data-period><option value="all">Все изделия</option><option value="after">Только после курса</option><option value="before">Только до курса</option><option value="both">В обоих периодах</option></select></label><label>Сортировка<select data-sort><option value="after">По сумме после</option><option value="gain">По росту суммы</option><option value="before">По сумме до</option><option value="name">По алфавиту</option></select></label></div><p class="eof-count" aria-live="polite"></p><div class="eof-tablewrap" role="region" aria-label="Суммы по изделиям" tabindex="0"><table><thead><tr><th scope="col">Наименование</th><th scope="col">До, млн ₽</th><th scope="col">После, млн ₽</th><th scope="col">Разница, млн ₽</th></tr></thead><tbody></tbody></table></div><button type="button" class="btn ghost" data-more>Показать ещё</button><p class="note">Суммы по позициям контрактов клиники. Прочерк в периоде означает отсутствие позиции, «н/д» — неполную цену. Цены округлены в источнике.</p>`);
+  const get = selector => panel.querySelector(selector);
+  const find = get('[data-find]'), period = get('[data-period]'), sort = get('[data-sort]'), more = get('[data-more]');
+  let limit = 12;
+  const money = b => b.records ? (b.missing ? 'н/д' : fmt(b.sum,2)) : '—';
+  const score = row => {
+    if (sort.value === 'gain') return row.after.missing || row.before.missing ? -Infinity : row.after.sum - row.before.sum;
+    const b = row[sort.value];
+    return b && !b.missing ? b.sum : -Infinity;
+  };
+  function update() {
+    const q = eofName(find.value);
+    const rows = products.filter(row => {
+      if (!row.key.includes(q)) return false;
+      switch (period.value) {
+        case 'before': return row.before.records > 0 && row.after.records === 0;
+        case 'after': return row.after.records > 0 && row.before.records === 0;
+        case 'both': return row.before.records > 0 && row.after.records > 0;
+        default: return true;
+      }
+    });
+    rows.sort((a,b) => (sort.value === 'name' ? 0 : score(b)-score(a)) || a.name.localeCompare(b.name,'ru'));
+    get('tbody').innerHTML = rows.slice(0,limit).map(r => {
+      const delta = Math.round((r.after.sum-r.before.sum)*100)/100;
+      const known = !r.after.missing && !r.before.missing;
+      return `<tr><th scope="row">${esc(r.name)}</th><td>${money(r.before)}</td><td>${money(r.after)}</td><td class="${known && delta ? (delta>0?'up':'down') : ''}">${known ? (delta>0?'+':'')+fmt(delta,2) : 'н/д'}</td></tr>`;
+    }).join('');
+    get('.eof-count').textContent = rows.length ? `Показано ${Math.min(rows.length,limit)} из ${rows.length}` : 'По этим условиям изделий нет.';
+    more.hidden = limit >= rows.length;
+  }
+  function reset() { limit = 12; update(); }
+  find.oninput = reset; period.onchange = reset; sort.onchange = reset;
+  more.onclick = () => { limit += 24; update(); };
+  update();
+}
+
 function openCard(id) {
   const t = T[id], d = t.data;
   const parts = `<ul class="list">${t.parts.map(p => `<li class="${p.own?'own':''}"><div class="h"><b>${esc(p.course)}</b><span class="num">${dLabel(p.date)}</span></div>${p.own ? '<div class="s">курс этой карточки, окна «до/после» считаются от него</div>' : `<div class="s"><a href="#" data-open="${T.findIndex(x => x.person === t.person && x.course === p.course)}">открыть карточку этого курса</a></div>`}${p.hospital !== t.hospital ? `<div class="s">место работы на курсе: <span class="pii">${esc(p.hospital)}</span></div>` : ''}</li>`).join('')}</ul>`;
@@ -867,7 +1012,7 @@ function openCard(id) {
       <div class="two"><div class="sec"><h3>12 месяцев до и после курса ${dLabel(t.date)}, млн ₽</h3>${winTable(b, a)}</div>
       <div class="sec"><h3>Бренды до и после</h3>${brandBars(b, a)}
         ${a.suppliers.length ? `<h3 style="margin-top:8px">Поставщики после курса</h3><div class="kv">${a.suppliers.map(([s, v]) => `<div class="num">${fmt(v)}</div><div class="pii">${esc(s)}</div>`).join('')}</div>` : ''}
-</div></div>${history(t)}`;
+</div></div>${renderHistory(t)}`;
     if (d.fresh.length) body += `<div class="sec"><h3>Свежие торги (после выгрузки МД Про, новое первым)</h3><ul class="list">${d.fresh.map(purchLi).join('')}</ul></div>`;
   } else if (d) {
     body += `<div class="sec"><h3>Закупки</h3><div class="note">ИНН известен, но артроскопических закупок клиники в МД Про и Тендерплане нет.</div></div>`;
@@ -875,6 +1020,7 @@ function openCard(id) {
     body += `<div class="sec"><h3>Закупки</h3><div class="note">${esc(t.note || D.group_label[t.group])}. Нужны отгрузки дистрибьютора или опрос врача.</div></div>`;
   }
   $('#dlg-body').innerHTML = body;
+  eofShowProducts(t);
   EX = null; if (d && d.whole.total > 0) { exInit(t); renderExFilters(); renderExBody(); }
   if (ASK_OK) askInit(t);
   $('#close').onclick = () => $('#dlg').close();
@@ -1033,6 +1179,7 @@ function restoreRu(root) {
 new MutationObserver(ms => { if (LANG !== 'en') return; for (const m of ms) for (const n of m.addedNodes) i18n(n); }).observe(document.body, {childList: true, subtree: true});
 let PRIV = false; try { PRIV = localStorage.getItem('eof-priv') === '1'; } catch (e) {}
 function applyPriv(on) {
+  if (on) { $('#eof-query').value = ''; $('#q').value = ''; state.q = ''; }
   PRIV = on; LANG = on ? 'en' : 'ru';
   if (on) document.documentElement.dataset.priv = '1'; else delete document.documentElement.dataset.priv;
   $('#priv').classList.toggle('on', on);
