@@ -356,6 +356,55 @@ details.method summary{cursor:pointer}
   .head{flex-wrap:wrap;row-gap:8px}.head .r{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.kpi,.card,.ccard,dialog[open]{animation:none!important;transition:none!important}}
+/* MED_ED_ANDREY_202612 */
+#view-choice,#andrey-view{--aj-accent:#9a5d00;--aj-blue:#175d91;--aj-wash:#f8eedb;--aj-bluewash:#e1effa;max-width:980px;margin:clamp(22px,6vh,70px) auto 48px}
+:root[data-look=cinema] :is(#view-choice,#andrey-view){--aj-accent:#edbd6c;--aj-blue:#8bc6eb;--aj-wash:#2a221c;--aj-bluewash:#182938}
+.aj-choice h1,.aj-heading{font:600 clamp(31px,5vw,56px)/1.12 var(--f-display,system-ui);letter-spacing:-.025em;color:var(--ink);margin:0 0 24px;overflow-wrap:anywhere}
+.aj-heading:focus,.aj-choice h1:focus{outline:none}
+.aj-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.aj-tile{--tile-accent:var(--aj-accent);--tile-bg:var(--aj-wash);box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:clamp(142px,18vw,200px);padding:24px clamp(42px,6vw,76px) 25px clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:16px;text-decoration:none;background:linear-gradient(115deg,var(--panel) 34%,var(--tile-bg));color:var(--ink);text-align:left;cursor:pointer}
+.aj-tile.aj-blue{--tile-accent:var(--aj-blue);--tile-bg:var(--aj-bluewash)}
+.aj-tile:before,.aj-tile:after{content:"";position:absolute;z-index:-1;right:-20%;top:-85%;width:48%;height:230%;border-radius:50%;border:1px solid var(--tile-accent);opacity:.2;transform:rotate(32deg);pointer-events:none}
+.aj-tile:after{right:-16%;opacity:.13}
+.aj-tile:hover{border-color:var(--tile-accent);transform:translateY(-2px)}
+.aj-tile,.aj-row{transition:border-color .18s,transform .18s}
+.aj-tile strong{font:600 clamp(22px,3.8vw,38px)/1.16 var(--f-display,system-ui)}
+.aj-tile small,.aj-row small{color:var(--muted);font:500 14px/1.5 system-ui}
+.aj-arrow{color:var(--tile-accent,var(--aj-accent));font:400 25px/1 system-ui}
+.aj-tile .aj-arrow{position:absolute;right:20px;bottom:22px}
+.wrap[data-screen=choice] .head .r,.wrap:is([data-screen=choice],[data-screen=andrey])>.method,.wrap[data-screen=andrey] #asof{display:none}
+#aj-toggle{margin-inline-end:4px;border-color:var(--gold,var(--arx));color:var(--ink);font-weight:650}
+.aj-route{position:relative;margin:0 0 clamp(20px,4vw,36px);padding:4px 0}
+.aj-rail{position:absolute;height:2px;top:11px;left:10%;right:10%;background:var(--line)}
+.aj-rail i{display:block;width:var(--travel,0%);height:100%;background:var(--aj-accent);transition:width .48s cubic-bezier(.22,.72,.24,1)}
+.aj-route ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;list-style:none;padding:0;margin:0}
+.aj-route li{text-align:center;font-size:clamp(10px,1.55vw,13px);line-height:1.3;color:var(--muted)}
+.aj-route li>*{display:block;color:inherit;text-decoration:none}
+.aj-route li>*:before{content:"";display:block;width:12px;height:12px;border:2px solid var(--line);box-sizing:border-box;border-radius:50%;background:var(--panel);margin:2px auto 8px}
+.aj-route li.done a:before,.aj-route [aria-current=step]:before{border-color:var(--aj-accent);background:var(--aj-accent)}
+.aj-route [aria-current=step]{color:var(--ink);font-weight:700}
+.aj-route [aria-current=step]:before{box-shadow:0 0 0 4px var(--aj-wash)}
+.aj-route a:hover{text-decoration:underline}
+.aj-back{display:inline-block;color:var(--muted);font:inherit;text-decoration:none;padding:5px 0;margin:0 0 12px}
+.aj-back:hover{color:var(--ink)}.aj-ctx,.aj-empty{color:var(--muted);margin:6px 0 12px;line-height:1.55;overflow-wrap:anywhere}
+#aj-stage .aj-heading{font-size:clamp(28px,4vw,42px);margin-bottom:18px}
+.aj-list{display:grid;gap:7px}.aj-row{display:flex;gap:16px;align-items:center;justify-content:space-between;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 18px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.aj-row:hover{border-color:var(--aj-accent)}.aj-row strong,.aj-row small{display:block}
+.aj-row strong{font-size:17px;font-weight:600}.aj-row span:first-child{min-width:0}
+.aj-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+.aj-metrics div,.aj-contract{background:var(--panel);border:1px solid var(--line);padding:14px 18px;border-radius:12px}
+.aj-metrics span{display:block;color:var(--muted);font-size:13px}.aj-metrics b{display:block;margin:4px 0 0;font:600 clamp(22px,3.6vw,32px)/1.2 var(--f-display,system-ui)}
+.aj-contract summary{cursor:pointer;line-height:1.45;overflow-wrap:anywhere}.aj-contract small{color:var(--muted)}.aj-contract li{margin:.35em 0;overflow-wrap:anywhere}
+.aj-pager{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:13px 0}.aj-pager span{color:var(--muted);font-size:13px}.aj-pager button{min-width:42px}
+.aj-picker{display:flex;gap:10px;align-items:center;margin:10px 0 14px;color:var(--muted);font-size:14px}
+.aj-picker select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px}
+:is(#andrey-view,#view-choice) :is(a,button,summary,select):focus-visible{outline:2px solid var(--arx);outline-offset:3px}
+#aj-stage .aj-enter{animation:aj-enter .42s cubic-bezier(.2,.72,.18,1) both}
+#aj-stage .aj-return{animation:aj-return .32s ease-out both}
+@keyframes aj-enter{from{opacity:0;transform:perspective(850px) translate3d(22px,8px,-40px)}to{opacity:1;transform:none}}
+@keyframes aj-return{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.aj-tiles{grid-template-columns:1fr;gap:10px}.aj-tile{min-height:120px}.aj-metrics{gap:7px}.aj-metrics div{padding:10px}.aj-row{padding:10px 14px}.aj-route li{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.aj-tile,.aj-row,.aj-rail i,#aj-stage :is(.aj-enter,.aj-return){animation:none!important;transition:none!important;transform:none!important}}
 </style></head><body>
 <div id="gate">
   <form class="gate-card" id="gateForm">
@@ -378,10 +427,21 @@ details.method summary{cursor:pointer}
 <div class="wrap">
   <header class="head">
     <div class="l"><a class="brandmark" href="#" id="home-link" aria-label="MedEdScreeningAR, на главную"><span class="mark">MedEdScreening<b>AR</b></span></a></div>
-    <div class="r"><div id="asof"></div><button type="button" class="lookbtn privbtn" id="priv" title="Размыть ФИО, клиники и поставщиков и показать интерфейс по-английски">Скрыть данные</button> <button type="button" class="lookbtn" id="look">Вид: кино</button> <button type="button" class="lookbtn" id="logout">Выйти</button></div>
+    <div class="r"><div id="asof"></div><button type="button" class="lookbtn" id="aj-toggle">Вид для Андрея</button><button type="button" class="lookbtn privbtn" id="priv" title="Размыть ФИО, клиники и поставщиков и показать интерфейс по-английски">Скрыть данные</button> <button type="button" class="lookbtn" id="look">Вид: кино</button> <button type="button" class="lookbtn" id="logout">Выйти</button></div>
   </header>
 
-  <section id="home">
+  <section id="view-choice" class="aj-choice" hidden>
+  <h1 tabindex="-1">Как открыть картотеку?</h1>
+  <div class="aj-tiles">
+    <button type="button" class="aj-tile aj-blue" id="choose-full"><strong>Полный вид</strong><small>Все курсы, карточки и фильтры</small><span class="aj-arrow" aria-hidden="true">→</span></button>
+    <button type="button" class="aj-tile" id="choose-andrey"><strong>Вид для Андрея</strong><small>По шагам от направления до закупок</small><span class="aj-arrow" aria-hidden="true">→</span></button>
+  </div>
+</section>
+<section id="andrey-view" hidden>
+  <nav class="aj-route" aria-label="Этапы просмотра"><div class="aj-rail" aria-hidden="true"><i></i></div><ol id="aj-steps"></ol></nav>
+  <div id="aj-stage"></div>
+</section>
+<section id="home" hidden>
 <div class="eof-finder pii-hide">
   <h1>Картотека курсантов</h1>
   <form role="search" id="eof-finder" aria-label="Поиск по всем курсам">
@@ -424,7 +484,7 @@ details.method summary{cursor:pointer}
 <dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
 
 </div><script>
-function boot(D) {
+function boot(D, requestViewChoice = true) {
 const T = D.trainees;
 for (const t of T) if (t.data && D.clinics[t.inn]) Object.assign(t.data, D.clinics[t.inn]);
 const SEGK = ['sh', 'kn', 'imp', 'cons', 'ins', 'eq'];
@@ -609,6 +669,8 @@ function renderHome() {
   $('#cgrid').innerHTML = [...D.courses].reverse().map(c => courseCard(c, CI[c.course])).join('');
 }
 function render() {
+  if (state.view === 'andrey') { andreyView.draw(); return; }
+  if (state.view === 'choice') return;
   if (state.view === 'home') { renderHome(); return; }
   const list = filtered().sort(SORT[state.sort]);
   $('#kpis').innerHTML = kpis(list);
@@ -617,12 +679,14 @@ function render() {
   $('#grid').innerHTML = list.length ? list.map((t, i) => card(t).replace('<button type="button" class="card', `<button type="button" style="--i:${i}" class="card`)).join('') : '<div class="empty">Никого не найдено. Сбросьте фильтры.</div>';
 }
 function showHome() {
+  andreyView.classicShell();
   eofBindFinder();
   state.view = 'home'; $('#home').hidden = false; $('#courseview').hidden = true; render();
-  try { history.replaceState(null, '', '#'); } catch (e) {}
+  try { history.replaceState(null, '', '#full'); } catch (e) {}
   window.scrollTo({top: 0});
 }
 function showCourse(name) {
+  andreyView.classicShell();
   state.view = 'course'; state.course = name || ''; state.flag = '';
   $('#home').hidden = true; $('#courseview').hidden = false; $('#f-type').hidden = !!state.course;
   $('#chead').innerHTML = courseHead(state.course ? D.courses[CI[state.course]] : null);
@@ -940,13 +1004,16 @@ function eofProducts(records, date, cutoff) {
   }
   return [...products.values()];
 }
-function eofShowProducts(t) {
+function eofShowProducts(t, host) {
   const d = t.data;
   if (!d || !Array.isArray(d.purch) || !/^\d{4}-\d{2}-\d{2}$/.test(t.date)) return;
   const panel = document.createElement('section');
   panel.className = 'sec pii-hide eof-compare';
-  const details = $('#dlg-body .two');
-  if (details) details.after(panel); else $('#dlg-body').append(panel);
+  if (host) host.append(panel);
+  else {
+    const details = $('#dlg-body .two');
+    if (details) details.after(panel); else $('#dlg-body').append(panel);
+  }
   const cutoff = [D.asof.mdpro, D.asof.tp].filter(Boolean).sort().pop();
   const products = eofProducts(d.purch,t.date,cutoff);
   const partial = cutoff && cutoff < eofAnniversary(t.date,1);
@@ -1199,9 +1266,175 @@ applyLook(look);
 $('#look').onclick = () => { look = look === 'cinema' ? 'plain' : 'cinema'; try { localStorage.setItem(LOOK_KEY, look); } catch (e) {} applyLook(look); render(); };
 $('#cgrid').addEventListener('pointermove', e => { const c = e.target.closest('.card'); if (!c) return; const b = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((e.clientY - b.top) / b.height * 100).toFixed(1) + '%'); });
 $('#grid').addEventListener('pointermove', e => { const c = e.target.closest('.card'); if (!c) return; const b = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((e.clientY - b.top) / b.height * 100).toFixed(1) + '%'); });
-const h0 = location.hash || '';
-if (h0 === '#all') showCourse(''); else if (/^#c\d+$/.test(h0) && D.courses[+h0.slice(2)]) showCourse(D.courses[+h0.slice(2)].course); else showHome();
-const h = /^#([ta])(\d+)$/.exec(h0); if (h && T[+h[2]]) { const t = T[+h[2]]; showCourse(t.course); if (h[1] === 't') openCard(+h[2]); else openAuctions(+h[2]); }
+function createAndreyView() {
+  const tracks = {kn:'Колено', sh:'Плечо'};
+  const sections = {totals:'Динамика закупок', items:'Изделия до и после', contracts:'Контракты клиники'};
+  const labels = ['Направление','Курс','Участники','Врач','Детали'];
+  const choice = $('#view-choice'), view = $('#andrey-view'), stage = $('#aj-stage');
+  const members = new Map(D.courses.map(c => [c.course, []]));
+  T.forEach((person, i) => members.get(person.course)?.push(i));
+  const pageSize = 6, pages = new Map();
+  const contractFilters = new Map();
+  let path = [], requested = '', activeHash = null;
+  const cap = value => String(value || '').replace(/^./u, ch => ch.toLocaleUpperCase('ru'));
+  const hashFor = parts => '#andrey' + parts.map(part => '/' + part).join('');
+  const guided = hash => hash === '#andrey' || hash.startsWith('#andrey/');
+  const int = part => /^\d+$/.test(part || '') ? Number(part) : -1;
+  const word = (n, one, few, many) => n % 100 >= 11 && n % 100 <= 14 ? many : n % 10 === 1 ? one : n % 10 >= 2 && n % 10 <= 4 ? few : many;
+  const people = ids => new Set(ids.map(i => T[i].person ?? T[i].fio ?? i)).size;
+  const persons = n => `${n} ${word(n,'участник','участника','участников')}`;
+  const currentCourse = () => D.courses[Number(path[1])];
+  const currentPerson = () => T[Number(path[2])];
+  const clinic = t => PRIV ? 'Клиника скрыта' : t.hospital || t.customer || 'Клиника не указана';
+  const name = i => PRIV ? `Участник ${members.get(T[i].course).indexOf(i)+1}` : T[i].fio || 'Имя не указано';
+  function canonical(hash) {
+    const [track, course, person, detail] = hash.split('/').slice(1);
+    if (!Object.hasOwn(tracks,track)) return [];
+    const c = D.courses[int(course)];
+    if (!c || c.type !== tracks[track]) return [track];
+    const result = [track,String(int(course))];
+    if (!members.get(c.course).includes(int(person))) return result;
+    result.push(String(int(person)));
+    if (Object.hasOwn(sections,detail) && T[int(person)].data) result.push(detail);
+    return result;
+  }
+  function shell(screen) {
+    $('.wrap').dataset.screen = screen;
+    choice.hidden = screen !== 'choice'; view.hidden = screen !== 'andrey';
+    $('#aj-toggle').textContent = screen === 'andrey' ? 'Полный вид' : 'Вид для Андрея';
+    if (screen !== 'classic') {
+      if ($('#dlg').open) $('#dlg').close();
+      $('#home').hidden = true; $('#courseview').hidden = true;
+    }
+    if (screen !== 'andrey') { activeHash = null; path = []; stage.innerHTML = ''; }
+  }
+  function choose(hash) {
+    requested = hash; state.view = 'choice'; shell('choice');
+    choice.querySelector('h1').focus({preventScroll:true});
+  }
+  function classic(hash) {
+    shell('classic');
+    const course = /^#c(\d+)$/.exec(hash), record = /^#([ta])(\d+)$/.exec(hash);
+    if (hash === '#all') showCourse('');
+    else if (course && D.courses[+course[1]]) showCourse(D.courses[+course[1]].course);
+    else if (record && T[+record[2]]) {
+      showCourse(T[+record[2]].course);
+      (record[1] === 'a' ? openAuctions : openCard)(+record[2]);
+    } else showHome();
+  }
+  function route(hash, focus=true) {
+    if (!guided(hash)) { if (!hash || hash === '#' || hash === '#views') choose(''); else classic(hash); return; }
+    if (state.view === 'andrey' && activeHash === hash) return;
+    const previousDepth = state.view === 'andrey' ? path.length : -1;
+    path = canonical(hash); activeHash = hashFor(path);
+    if (hash !== activeHash) history.replaceState(null,'',activeHash);
+    state.view = 'andrey'; shell('andrey'); draw(previousDepth > path.length ? 'aj-return' : 'aj-enter',focus);
+  }
+  function go(hash) {
+    if (hash !== location.hash) history.pushState({ajFrom:location.hash || '#views'},'',hash);
+    route(hash);
+  }
+  function tile(title, sub, target, blue) {
+    return `<a class="aj-tile${blue?' aj-blue':''}" href="${target}"><strong>${esc(title)}</strong><small>${esc(sub)}</small><span class="aj-arrow" aria-hidden="true">→</span></a>`;
+  }
+  function row(title, sub, target) {
+    return `<a class="aj-row" href="${target}"><span><strong>${esc(title)}</strong>${sub?`<small>${esc(sub)}</small>`:''}</span><span class="aj-arrow" aria-hidden="true">→</span></a>`;
+  }
+  function paged(list, renderRow, empty) {
+    if (!list.length) return `<p class="aj-empty">${esc(empty)}</p>`;
+    const last = Math.ceil(list.length/pageSize)-1;
+    const page = Math.min(last,pages.get(activeHash) || 0);
+    const start = page * pageSize;
+    const button = (step, text, disabled) => `<button type="button" class="btn ghost" data-aj-page="${page+step}" ${disabled?'disabled':''}>${text}</button>`;
+    const controls = last ? `<div class="aj-pager">${button(-1,'Назад',!page)}<span aria-live="polite">${start+1}–${Math.min(start+pageSize,list.length)} из ${list.length}</span>${button(1,'Дальше',page === last)}</div>` : '';
+    return `<div class="aj-list">${list.slice(start,start+pageSize).map(renderRow).join('')}</div>${controls}`;
+  }
+  function trackTiles() {
+    return '<div class="aj-tiles">'+Object.entries(tracks).map(([key,title]) => {
+      const courses = D.courses.filter(c=>c.type === title), n = courses.length;
+      const count = people(courses.flatMap(c=>members.get(c.course)));
+      return tile(title,`${n} ${word(n,'курс','курса','курсов')} · ${persons(count)}`,hashFor([key]),key === 'sh');
+    }).join('')+'</div>';
+  }
+  function courseList() {
+    const courses = D.courses.map((c,id)=>({c,id})).filter(({c})=>c.type === tracks[path[0]]).sort((a,b)=>b.c.date.localeCompare(a.c.date));
+    return paged(courses,({c,id})=>row(cap(c.course),persons(people(members.get(c.course))),hashFor([...path,id])),'В этом направлении пока нет курсов.');
+  }
+  function doctorList() {
+    const ids = [...members.get(currentCourse().course)].sort((a,b)=>name(a).localeCompare(name(b),'ru',{numeric:true}));
+    return paged(ids,i=>row(name(i),clinic(T[i]),hashFor([...path,i])),'Список участников пока пуст.');
+  }
+  function doctorSummary(t) {
+    const d = t.data;
+    if (!d?.before || !d?.after) return '<p class="aj-empty">Нет данных о закупках клиники этого участника.</p>';
+    const amount = val => Number.isFinite(val) ? fmt(val,2)+' млн ₽' : 'Нет данных';
+    const after = d.after.status === 'нет' ? 'Нет наблюдений' : amount(d.after.arx);
+    const period = d.after.status === 'полное' ? '12 месяцев до и после курса.' : `12 месяцев до курса. После курса ${d.after.months > 0 ? 'доступно '+fmt(d.after.months,0)+' мес.' : 'данные пока отсутствуют.'}`;
+    return `<div class="aj-metrics"><div><span>Arthrex до курса</span><b>${amount(d.before.arx)}</b></div><div><span>Arthrex после курса</span><b>${after}</b></div></div><p class="aj-ctx">Закупки клиники. ${period}</p><div class="aj-list">${Object.entries(sections).map(([k,label])=>row(label,'',hashFor([...path,k]))).join('')}</div>`;
+  }
+  function totals(t) {
+    const d=t.data;
+    if (!d?.before || !d.after) return '<p class="aj-empty">Нет данных для сравнения.</p>';
+    return `<div class="sec"><h3>До и после курса, млн ₽</h3>${winTable(d.before,d.after)}</div>` + (d.series?.t?.length ? `<div class="sec"><h3>Закупки по месяцам, тыс. ₽</h3><div class="chartbox">${monthly(t)}</div></div>` : '');
+  }
+  function contracts(t) {
+    const start=eofAnniversary(t.date,-1), end=eofAnniversary(t.date,1);
+    const cutoff=[D.asof.mdpro,D.asof.tp].filter(Boolean).sort().pop();
+    const filter=contractFilters.get(activeHash) || 'all';
+    const records=(t.data?.purch || []).filter(r=>r.stitch && r.st === 'контракт' && r.d >= start && r.d < end && (!cutoff || r.d <= cutoff) && (filter === 'all' || (filter === 'before' ? r.d < t.date : r.d >= t.date))).sort((a,b)=>b.d.localeCompare(a.d));
+    const control=`<label class="aj-picker">Период <select data-aj-period>${[['all','До и после курса'],['before','До курса'],['after','После курса']].map(([key,label])=>`<option value="${key}" ${key===filter?'selected':''}>${label}</option>`).join('')}</select></label>`;
+    return control+paged(records,r=>{
+      const items=(r.items || []).filter(x=>Array.isArray(x)&&x[0]);
+      const list=xs=>'<ul>'+xs.map(([n,v])=>`<li>${esc(n)}${Number.isFinite(v)?' · '+fmt(v,2)+' млн ₽':''}</li>`).join('')+'</ul>';
+      return `<details class="aj-contract"><summary>${esc(r.title || 'Контракт')}<br><small>${dLabel(r.d)} · ${r.d<t.date?'до курса':'после курса'}${Number.isFinite(r.sum)?' · '+fmt(r.sum,2)+' млн ₽':''}</small></summary>${items.length?list(items.slice(0,6)):'<p class="aj-ctx">Позиции контракта не указаны.</p>'}${items.length>6?`<details><summary>Остальные позиции (${items.length-6})</summary>${list(items.slice(6))}</details>`:''}</details>`;
+    },'Контрактов за выбранный период не найдено.');
+  }
+  function draw(animation='', focus=false) {
+    const depth=path.length, t=depth>=3?currentPerson():null, c=depth>=2?currentCourse():null;
+    const title=['Выберите направление','Курсы · '+tracks[path[0]],'Участники курса',t?name(+path[2]):'',sections[path[3]]][depth];
+    let context='';
+    if (depth===2) context=cap(c.course)+' · '+persons(people(members.get(c.course)));
+    if (depth===3) context=clinic(t)+' · '+cap(c.course);
+    if (depth===4) context=name(+path[2])+' · '+clinic(t)+' · '+dLabel(t.date);
+    const back=depth?hashFor(path.slice(0,-1)):'#views';
+    $('#aj-steps').innerHTML=labels.map((label,i)=>i<depth ? `<li class="done"><a href="${hashFor(path.slice(0,i))}">${label}</a></li>` : `<li><span ${i===depth?'aria-current="step"':''}>${label}</span></li>`).join('');
+    view.style.setProperty('--travel',String(depth*25)+'%');
+    let content='';
+    if (!depth) content=trackTiles();
+    else if (depth===1) content=courseList();
+    else if (depth===2) content=doctorList();
+    else if (depth===3) content=doctorSummary(t);
+    else if (PRIV && path[3]!=='totals') content='<p class="aj-empty">Подробности скрыты. Нажмите «Показать данные», чтобы открыть раздел.</p>';
+    else if (path[3]==='totals') content=totals(t);
+    else if (path[3]==='contracts') content=contracts(t);
+    stage.innerHTML=`<div class="${animation}"><a class="aj-back" data-aj-back href="${back}">← ${depth?'На шаг назад':'К выбору вида'}</a><h1 class="aj-heading" tabindex="-1">${esc(title)}</h1>${context?`<p class="aj-ctx">${esc(context)}</p>`:''}${content}<div id="aj-extra"></div></div>`;
+    if (path[3]==='items' && !PRIV) {
+      if (Array.isArray(t.data?.purch)) eofShowProducts(t,$('#aj-extra'));
+      else $('#aj-extra').textContent='Нет данных об изделиях клиники.';
+    }
+    if (focus) { stage.querySelector('h1').focus({preventScroll:true}); window.scrollTo({top:0}); }
+  }
+  view.addEventListener('click',event=>{
+    const button=event.target.closest('[data-aj-page]');
+    if (button) { pages.set(activeHash,Math.max(0,+button.dataset.ajPage));draw('',true);return; }
+    const link=event.target.closest('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button!==0) return;
+    event.preventDefault();
+    if (link.hasAttribute('data-aj-back') && history.state?.ajFrom===link.hash) history.back(); else go(link.hash);
+  });
+  view.addEventListener('change',event=>{
+    if (!event.target.matches('[data-aj-period]')) return;
+    contractFilters.set(activeHash,event.target.value);pages.delete(activeHash);draw();stage.querySelector('[data-aj-period]').focus();
+  });
+  $('#choose-full').onclick=()=>go(requested && !guided(requested) && requested!=='#' && requested!=='#views'?requested:'#full');
+  $('#choose-andrey').onclick=()=>go(guided(requested)?requested:'#andrey');
+  $('#aj-toggle').onclick=()=>go(state.view==='andrey'?'#full':'#andrey');
+  window.addEventListener('popstate',()=>route(location.hash));
+  window.addEventListener('hashchange',()=>{ if (guided(location.hash) || state.view==='andrey') route(location.hash); });
+  return {draw,classicShell:()=>shell('classic'),start(hash,login){if (login || !hash || hash==='#') choose(hash); else route(hash,false);}};
+}
+const andreyView = createAndreyView();
+andreyView.start(location.hash || '', typeof requestViewChoice === 'undefined' || requestViewChoice);
 if (PRIV) applyPriv(true);
 
 }
@@ -1225,7 +1458,7 @@ async function tryLogin(pw, silent) {
     const data = await decrypt(pw, await r.json());
     try { sessionStorage.setItem('meded_pw', pw); } catch (e) {}
     G('#gate').hidden = true; G('#app').hidden = false;
-    boot(data);
+    boot(data, !silent);
   } catch (e) {
     if (e.name === 'OperationError') { err.textContent = 'Неверный пароль. Позвони Стасу.'; G('#pw').setAttribute('aria-invalid', 'true'); G('#pw').select(); }
     else err.textContent = e.message || 'Ошибка';
