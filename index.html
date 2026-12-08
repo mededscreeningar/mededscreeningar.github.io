@@ -656,13 +656,23 @@ function courseCard(c, i) {
     <div class="foot"><span>${c.clinics} клиник · ${c.mdpro} в МД Про</span><span class="${dl >= 0 ? 'up' : 'down'}">${c.window === 'полное' ? (dl >= 0 ? '+' : '') + fmt(dl) + ' млн Arthrex' : ''}</span></div>
   </button>`;
 }
+function courseManagers(course) {
+  if (!course.managers) return '';
+  const groups = [['Менеджеры Arthrex', 'arthrex'], ['Менеджеры дистрибьютора', 'distributor']];
+  const rows = groups.map(([label, key]) => {
+    const names = course.managers[key];
+    const value = names?.length ? `<span class="pii">${names.map(esc).join(', ')}</span>` : 'Состав пока не подтверждён';
+    return `<div>${label}</div><div>${value}</div>`;
+  }).join('');
+  return `<section class="sec" aria-label="Менеджеры курса"><div class="kv">${rows}</div></section>`;
+}
 function courseHead(c) {
   if (!c) return `<div class="ctop">все курсы 2024–2026</div><h2>Все курсанты</h2>`;
   const teach = c.teachers && c.teachers.length ? `<div class="teach">${c.teachers.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : `<div class="pend">Преподаватели не внесены. Пришлите список, и он появится здесь (файл data/courses_info.json).</div>`;
   const prog = c.program ? `<div class="prog">${esc(c.program)}</div>` : `<div class="pend">Программа курса не внесена. Пришлите программу, и она появится здесь.</div>`;
   return `<div class="ctop"><span class="chip course ${c.type === 'Колено' ? 'kn' : 'sh'} own">${c.type}</span><span class="num">${dLabel(c.date)}</span>${c.place ? `<span>${esc(c.place)}</span>` : ''}<span>${c.participants} курсантов · ${c.clinics} клиник в госзакупках · ${c.mdpro} в МД Про</span>${c.note ? `<span>${esc(c.note)}</span>` : ''}</div>
     <h2>${esc(c.course)}</h2>
-    <div class="two"><div class="sec"><h3>Преподаватели</h3>${teach}</div><div class="sec"><h3>Программа</h3>${prog}</div></div>
+    <div class="two"><div class="sec"><h3>Преподаватели</h3>${teach}</div><div class="sec"><h3>Программа</h3>${prog}</div></div>${courseManagers(c)}
     <div class="two"><div class="sec"><h3>Курсанты после курса</h3>${outcomeBar(c, true)}</div><div class="sec"><h3>Бренды в клиниках за 12 месяцев после курса${c.total_after ? `, ${fmt(c.total_after, 0)} млн` : ''}</h3>${brandAfterBar(c, true) || '<div class="note">закупок после курса пока не видно</div>'}</div></div>`;
 }
 function renderHome() {
@@ -1408,7 +1418,7 @@ function createAndreyView() {
     let content='';
     if (!depth) content=trackTiles();
     else if (depth===1) content=courseList();
-    else if (depth===2) content=doctorList();
+    else if (depth===2) content=courseManagers(c)+doctorList();
     else if (depth===3) content=doctorSummary(t);
     else if (PRIV && path[3]!=='totals') content='<p class="aj-empty">Подробности скрыты. Нажмите «Показать данные», чтобы открыть раздел.</p>';
     else if (path[3]==='totals') content=totals(t);
