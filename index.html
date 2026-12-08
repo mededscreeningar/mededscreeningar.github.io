@@ -605,14 +605,15 @@ function card(t) {
       <div class="chips">${courseChips(t)}</div><div class="reason">${esc(why)}${t.survey?' · есть анкета':''}</div></button>`;
   }
   const b = d.before, a = d.after, dl = a.arx - b.arx;
+  const waiting = a.status !== 'полное' && !a.n;
   const afterNote = a.status === 'полное' ? '' : ` <small>${a.status === 'нет' ? 'нет данных' : a.status}</small>`;
   const newChip = d.new_n ? `<span class="chip new" title="новых закупок за ${D.new ? D.new.days : 7} дней, ${fmt(d.new_sum)} млн">${d.new_n} нов${d.new_n === 1 ? 'ая' : d.new_n < 5 ? 'ые' : 'ых'}${d.new_live ? ` · ${d.new_live} идут` : ''}</span>` : '';
   return `<button type="button" class="card ${d.new_n ? 'hasnew' : ''}" data-id="${t.id}">
     <div class="who"><div class="ava pii">${ini(t.fio)}</div><div class="t"><div class="fio pii">${esc(t.fio)}</div><div class="hosp"><span class="pii">${esc(t.hospital)}</span>${t.city?', '+esc(t.city):''}</div></div></div>
     <div class="chips">${newChip}${courseChips(t)}${flagChips(t)}</div>
     <div class="mets">
-      <div class="met arx"><div class="l">Arthrex</div><div class="v">${fmt(b.arx)} → ${fmt(a.arx)}${afterNote}</div></div>
-      <div class="met"><div class="l">Все закупки</div><div class="v">${fmt(b.total)} → ${fmt(a.total)}</div></div>
+      <div class="met arx"><div class="l">Arthrex</div><div class="v">${fmt(b.arx)} → ${waiting ? '—' : fmt(a.arx)}${afterNote}</div></div>
+      <div class="met"><div class="l">Все закупки</div><div class="v">${fmt(b.total)} → ${waiting ? '—' : fmt(a.total)}</div></div>
       <div class="met"><div class="l">Доля</div><div class="v">${pct(b.share)} → ${pct(a.share)}</div></div>
     </div>
     ${ybars(t)}
@@ -638,7 +639,7 @@ function brandAfterBar(c, withLegend) {
 }
 function courseCard(c, i) {
   const dl = c.arx_after - c.arx_before, teach = c.teachers && c.teachers.length ? c.teachers.join(', ') : 'преподаватели не внесены';
-  const win = c.window === 'полное' ? '' : `<div class="note">${c.window === 'нет' ? 'окно «после» ещё не началось' : 'окно «после» неполное: 12 месяцев после курса ещё не прошли'}</div>`;
+  const win = c.window === 'полное' ? '' : `<div class="note">${c.window === 'нет' || c.after_available === false ? 'данных после курса пока нет' : 'окно «после» неполное: 12 месяцев после курса ещё не прошли'}</div>`;
   return `<button type="button" class="card ${c.new_n ? 'hasnew' : ''}" data-c="${i}" style="--i:${i}">
     <div class="ctype"><span class="chip course ${c.type === 'Колено' ? 'kn' : 'sh'} own">${c.type}</span><span class="num">${dLabel(c.date)}</span></div>
     <div class="fio">${esc(c.course)}</div>
@@ -647,7 +648,7 @@ function courseCard(c, i) {
     <div class="chips">${c.new_n ? `<span class="chip new">${c.new_n} нов${c.new_n === 1 ? 'ая' : c.new_n < 5 ? 'ые' : 'ых'} закуп${c.new_n === 1 ? 'ка' : c.new_n < 5 ? 'ки' : 'ок'}${c.new_live ? ` · ${c.new_live} идут` : ''}</span>` : ''}</div>
     <div class="mets">
       <div class="met"><div class="l">Курсантов</div><div class="v">${c.participants} <small>${c.with_data} с закупками</small></div></div>
-      <div class="met arx"><div class="l">Arthrex до → после</div><div class="v">${fmt(c.arx_before)} → ${fmt(c.arx_after)}</div></div>
+      <div class="met arx"><div class="l">Arthrex до → после</div><div class="v">${fmt(c.arx_before)} → ${c.after_available === false ? '—' : fmt(c.arx_after)}</div></div>
       <div class="met"><div class="l">Доля Arthrex</div><div class="v">${pct(c.share_before)} → ${pct(c.share_after)}</div></div>
     </div>${win}
     <div class="yrow"><span class="cap">курсанты после курса</span>${outcomeBar(c, false)}</div>
@@ -705,12 +706,13 @@ $('#grid').addEventListener('click', e => { const c = e.target.closest('.card');
 function winTable(b, a) {
   const rows = [['Все закупки', 'total'], ['Arthrex', 'arx'], ['Доля Arthrex', 'share'], ['Колено: импланты', 'kn'], ['Плечо: импланты', 'sh'], ['Другие импланты', 'imp'], ['Расходка', 'cons'], ['Инструменты', 'ins'], ['Оборудование', 'eq'],
     ['Якоря, шт', 'anchors'], ['из них Arthrex, шт', 'anchors_arx'], ['безузловые, шт', 'kl'], ['узловые, шт', 'kd'], ['титановые, шт', 'ti']];
+  const waiting = a.status !== 'полное' && !a.n;
   const v = (w, k) => k === 'share' ? pct(w[k]) : (['anchors','anchors_arx','kl','kd','ti'].includes(k) ? w[k] : fmt(w[k]));
   return `<div class="tscroll"><table><thead><tr><th></th><th class="n">12 мес до</th><th class="n">12 мес после</th><th class="n">Δ</th></tr></thead><tbody>${rows.map(([l, k]) => {
-    const d = ['share'].includes(k) ? null : a[k] - b[k];
-    return `<tr><td>${l}</td><td class="n ${k==='arx'?'arx':''}">${v(b,k)}</td><td class="n ${k==='arx'?'arx':''}">${v(a,k)}</td><td class="n ${d>0?'up':d<0?'down':''}">${d==null?'':(d>0?'+':'')+(Number.isInteger(b[k])&&Number.isInteger(a[k])&&!['total','arx','kn','sh','imp','cons','ins','eq'].includes(k)?d:fmt(d))}</td></tr>`;
+    const d = waiting || k === 'share' ? null : a[k] - b[k];
+    return `<tr><td>${l}</td><td class="n ${k==='arx'?'arx':''}">${v(b,k)}</td><td class="n ${k==='arx'?'arx':''}">${waiting ? '—' : v(a,k)}</td><td class="n ${d>0?'up':d<0?'down':''}">${d==null?'':(d>0?'+':'')+(Number.isInteger(b[k])&&Number.isInteger(a[k])&&!['total','arx','kn','sh','imp','cons','ins','eq'].includes(k)?d:fmt(d))}</td></tr>`;
   }).join('')}</tbody></table></div>
-  <div class="note">Окно «до»: ${b.src || 'нет закупок'} · «после»: ${a.src || 'нет закупок'}${a.status !== 'полное' ? ` · данных после курса ${a.status === 'нет' ? 'ещё нет' : 'только ' + a.status}` : ''}. Тип якорей известен только по МД Про.</div>`;
+  <div class="note">Окно «до»: ${b.src || 'нет закупок'}${b.md_cutoff ? ' (МД Про по ' + dLabel(b.md_cutoff) + ')' : ''} · «после»: ${a.src || (waiting ? 'ждём данные' : 'нет закупок')}${a.status !== 'полное' ? ` · данных после курса ${a.status === 'нет' ? 'ещё нет' : 'только ' + a.status}` : ''}. Тип якорей известен только по МД Про.</div>`;
 }
 function brandBars(b, a) {
   const all = {}; for (const w of [b, a]) for (const [n, v] of w.brands) all[n] = (all[n] || 0) + v;
@@ -1065,10 +1067,14 @@ function openCard(id) {
     ${t.inn ? `<div>ИНН</div><div class="num pii">${t.inn}</div>` : ''}${t.region ? `<div>Регион</div><div>${esc(t.region)}${t.distr ? ' · ' + esc(t.distr) : ''}</div>` : t.city ? `<div>Город</div><div>${esc(t.city)}</div>` : ''}
     ${t.segm ? `<div>Сегмент клиники</div><div>${esc(t.segm)}</div>` : ''}<div>Источник</div><div>${esc(D.group_label[t.group])}${t.match ? ` · сопоставление: ${esc(t.match)}` : ''}${t.note ? `<div class="note">${esc(t.note)}</div>` : ''}</div>
     ${t.colleagues.length ? `<div>Коллеги на курсах</div><div><span class="pii">${t.colleagues.map(esc).join(', ')}</span><div class="note">цифры клиники у них общие</div></div>` : ''}</div>`;
-  const survey = t.survey ? `<div class="sec"><h3>Анкета курса «Плечо» 9–10 октября 2026</h3><div class="kv">
+  const survey = t.survey ? `<div class="sec"><h3>Анкета курса · ${esc(t.survey.label || '9–10 октября 2026')}</h3><div class="kv">
     ${t.survey.pos ? `<div>Должность</div><div>${esc(t.survey.pos)}</div>` : ''}${t.survey.place ? `<div>Место работы</div><div class="pii">${esc(t.survey.place)}</div>` : ''}
-    <div>Стаж</div><div>хирург ${t.survey.surg_y ?? '—'} лет · артроскопия ${t.survey.arthro_y ?? '—'} лет</div>
-    <div>Операций в год</div><div>${t.survey.ops ?? '—'} всего · артроскопий плеча ${t.survey.sh_arthro ?? '—'} · эндопротезов плеча ${t.survey.sh_endo ?? '—'}</div>
+    <div>Стаж</div><div>хирург ${esc(t.survey.surg_y ?? '—')} лет · артроскопия ${esc(t.survey.arthro_y ?? '—')} лет</div>
+    <div>Операций в год</div><div>${esc(t.survey.ops === '' ? '—' : t.survey.ops ?? '—')} всего
+      · артроскопий плеча ${esc(t.survey.sh_arthro === '' ? '—' : t.survey.sh_arthro ?? '—')}
+      ${t.survey.kn_arthro ? ` · колена ${esc(t.survey.kn_arthro)}` : ''}
+      ${t.survey.hip_arthro ? ` · тазобедренного сустава ${esc(t.survey.hip_arthro)}` : ''}
+      ${t.survey.sh_endo != null ? ` · эндопротезов плеча ${esc(t.survey.sh_endo)}` : ''}</div>
     ${t.survey.learn ? `<div>Хочет освоить</div><div>${esc(t.survey.learn)}</div>` : ''}${t.survey.track ? `<div>Как отслеживать</div><div>${esc(t.survey.track)}</div>` : ''}</div></div>` : '';
   let body = `<div class="top"><div class="t"><div class="eyebrow">${d ? d.src : D.group_label[t.group]}</div><h2 class="name pii">${esc(t.fio)}</h2><div class="hosp"><span class="pii">${esc(t.hospital)}</span>${t.city ? ', ' + esc(t.city) : ''}</div>
     <div class="meta">${d && d.new_n ? `<span class="chip new">${d.new_n} новых · ${fmt(d.new_sum)} млн${d.new_arx ? ` · Arthrex ${fmt(d.new_arx)}` : ''}</span>` : ''}${courseChips(t)}${d ? flagChips(t) : ''}</div></div><button class="x" type="button" id="close" aria-label="Закрыть">×</button></div>
@@ -1088,7 +1094,7 @@ function openCard(id) {
   }
   $('#dlg-body').innerHTML = body;
   eofShowProducts(t);
-  EX = null; if (d && d.whole.total > 0) { exInit(t); renderExFilters(); renderExBody(); }
+  EX = null; if (d?.purch?.length && $('#ex')) { exInit(t); renderExFilters(); renderExBody(); }
   if (ASK_OK) askInit(t);
   $('#close').onclick = () => $('#dlg').close();
   $('#dlg-body').querySelectorAll('[data-open]').forEach(a => a.onclick = e => { e.preventDefault(); openCard(+a.dataset.open); });
@@ -1125,7 +1131,7 @@ const EN = [
   ['преподаватели не внесены', 'faculty not entered'], ['новых закупок', 'new purchases'], ['новые закупки', 'new purchases'], ['новая закупка', 'new purchase'],
   ['с закупками', 'with purchases'], ['Курсантов', 'Trainees'], ['Доля Arthrex', 'Arthrex share'],
   ['окно «после» неполное: 12 месяцев после курса ещё не прошли', '“after” window incomplete: 12 months since the course have not passed yet'],
-  ['окно «после» ещё не началось', '“after” window has not started yet'], ['курсанты после курса', 'trainees after the course'], ['бренды после курса', 'brands after the course'],
+  ['данных после курса пока нет', 'post-course data is not available yet'], ['курсанты после курса', 'trainees after the course'], ['бренды после курса', 'brands after the course'],
   ['в МД Про', 'in MD Pro'], ['млн Arthrex', 'm Arthrex'], ['начали Arthrex', 'started Arthrex'], ['нарастили', 'grew'], ['снизили', 'reduced'], ['без Arthrex', 'no Arthrex'],
   ['ждём окно', 'awaiting window'], ['закупок нет', 'no purchases'], ['нет данных о клинике', 'no clinic data'], ['начали', 'started'],
   ['Преподаватели не внесены. Пришлите список, и он появится здесь (файл data/courses_info.json).', 'Faculty not entered yet.'],
@@ -1368,7 +1374,7 @@ function createAndreyView() {
     const d = t.data;
     if (!d?.before || !d?.after) return '<p class="aj-empty">Нет данных о закупках клиники этого участника.</p>';
     const amount = val => Number.isFinite(val) ? fmt(val,2)+' млн ₽' : 'Нет данных';
-    const after = d.after.status === 'нет' ? 'Нет наблюдений' : amount(d.after.arx);
+    const after = d.after.status !== 'полное' && !d.after.n ? 'Нет наблюдений' : amount(d.after.arx);
     const period = d.after.status === 'полное' ? '12 месяцев до и после курса.' : `12 месяцев до курса. После курса ${d.after.months > 0 ? 'доступно '+fmt(d.after.months,0)+' мес.' : 'данные пока отсутствуют.'}`;
     return `<div class="aj-metrics"><div><span>Arthrex до курса</span><b>${amount(d.before.arx)}</b></div><div><span>Arthrex после курса</span><b>${after}</b></div></div><p class="aj-ctx">Закупки клиники. ${period}</p><div class="aj-list">${Object.entries(sections).map(([k,label])=>row(label,'',hashFor([...path,k]))).join('')}</div>`;
   }
