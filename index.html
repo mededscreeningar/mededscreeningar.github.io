@@ -597,11 +597,18 @@ function ybars(t) {
 const courseChip = p => `<span class="chip course ${p.type==='Колено'?'kn':'sh'} ${p.own?'own':'other'}" title="${p.own?'курс этой карточки':'другой курс курсанта'}">${esc(p.course)}</span>`;
 const courseChips = t => t.parts.filter(p => p.own).map(courseChip).join('') + (t.n_courses > 1 ? `<span class="also">также:</span>` + t.parts.filter(p => !p.own).map(courseChip).join('') : '');
 const flagChips = t => t.data.flags.map(f => { const [lab,, cls] = D.flag_meta[f]; return `<span class="chip ${cls}">${lab}</span>`; }).join('');
+function distributorPaymentLabel(t) {
+  return t.distributor_paid ? 'Оплачено дистрибьютором' : '';
+}
+function distributorPaymentNote(t) {
+  const label = distributorPaymentLabel(t);
+  return label ? `<div class="hosp">${label}</div>` : '';
+}
 function card(t) {
   const d = t.data;
   if (!d || d.whole.total === 0) {
     const why = !d ? (t.note || D.group_label[t.group]) : (d.flags.includes('no_sales') ? 'ИНН известен, но артроскопических закупок в МД Про и Тендерплане нет' : '');
-    return `<button type="button" class="card nodata" data-id="${t.id}"><div class="who"><div class="ava pii">${ini(t.fio)}</div><div class="t"><div class="fio pii">${esc(t.fio)}</div><div class="hosp"><span class="pii">${esc(t.hospital || 'место работы не известно')}</span>${t.city?', '+esc(t.city):''}</div></div></div>
+    return `<button type="button" class="card nodata" data-id="${t.id}"><div class="who"><div class="ava pii">${ini(t.fio)}</div><div class="t"><div class="fio pii">${esc(t.fio)}</div><div class="hosp"><span class="pii">${esc(t.hospital || 'место работы не известно')}</span>${t.city?', '+esc(t.city):''}</div>${distributorPaymentNote(t)}</div></div>
       <div class="chips">${courseChips(t)}</div><div class="reason">${esc(why)}${t.survey?' · есть анкета':''}</div></button>`;
   }
   const b = d.before, a = d.after, dl = a.arx - b.arx;
@@ -609,7 +616,7 @@ function card(t) {
   const afterNote = a.status === 'полное' ? '' : ` <small>${a.status === 'нет' ? 'нет данных' : a.status}</small>`;
   const newChip = d.new_n ? `<span class="chip new" title="новых закупок за ${D.new ? D.new.days : 7} дней, ${fmt(d.new_sum)} млн">${d.new_n} нов${d.new_n === 1 ? 'ая' : d.new_n < 5 ? 'ые' : 'ых'}${d.new_live ? ` · ${d.new_live} идут` : ''}</span>` : '';
   return `<button type="button" class="card ${d.new_n ? 'hasnew' : ''}" data-id="${t.id}">
-    <div class="who"><div class="ava pii">${ini(t.fio)}</div><div class="t"><div class="fio pii">${esc(t.fio)}</div><div class="hosp"><span class="pii">${esc(t.hospital)}</span>${t.city?', '+esc(t.city):''}</div></div></div>
+    <div class="who"><div class="ava pii">${ini(t.fio)}</div><div class="t"><div class="fio pii">${esc(t.fio)}</div><div class="hosp"><span class="pii">${esc(t.hospital)}</span>${t.city?', '+esc(t.city):''}</div>${distributorPaymentNote(t)}</div></div>
     <div class="chips">${newChip}${courseChips(t)}${flagChips(t)}</div>
     <div class="mets">
       <div class="met arx"><div class="l">Arthrex</div><div class="v">${fmt(b.arx)} → ${waiting ? '—' : fmt(a.arx)}${afterNote}</div></div>
@@ -1086,7 +1093,7 @@ function openCard(id) {
       ${t.survey.hip_arthro ? ` · тазобедренного сустава ${esc(t.survey.hip_arthro)}` : ''}
       ${t.survey.sh_endo != null ? ` · эндопротезов плеча ${esc(t.survey.sh_endo)}` : ''}</div>
     ${t.survey.learn ? `<div>Хочет освоить</div><div>${esc(t.survey.learn)}</div>` : ''}${t.survey.track ? `<div>Как отслеживать</div><div>${esc(t.survey.track)}</div>` : ''}</div></div>` : '';
-  let body = `<div class="top"><div class="t"><div class="eyebrow">${d ? d.src : D.group_label[t.group]}</div><h2 class="name pii">${esc(t.fio)}</h2><div class="hosp"><span class="pii">${esc(t.hospital)}</span>${t.city ? ', ' + esc(t.city) : ''}</div>
+  let body = `<div class="top"><div class="t"><div class="eyebrow">${d ? d.src : D.group_label[t.group]}</div><h2 class="name pii">${esc(t.fio)}</h2><div class="hosp"><span class="pii">${esc(t.hospital)}</span>${t.city ? ', ' + esc(t.city) : ''}</div>${distributorPaymentNote(t)}
     <div class="meta">${d && d.new_n ? `<span class="chip new">${d.new_n} новых · ${fmt(d.new_sum)} млн${d.new_arx ? ` · Arthrex ${fmt(d.new_arx)}` : ''}</span>` : ''}${courseChips(t)}${d ? flagChips(t) : ''}</div></div><button class="x" type="button" id="close" aria-label="Закрыть">×</button></div>
     ${d && d.purch && d.purch.length ? `<div><button type="button" class="btn ghost" data-auct="${id}">Закупки клиники: ${d.purch.length} → таблица, фильтры и чат с Claude</button></div>` : ''}${askBlock(t)}<div class="two"><div class="sec"><h3>Курсант</h3>${who}</div><div class="sec"><h3>Участие в курсах</h3>${parts}</div></div>${survey}`;
   if (d && d.whole.total > 0) {
@@ -1378,7 +1385,11 @@ function createAndreyView() {
   }
   function doctorList() {
     const ids = [...members.get(currentCourse().course)].sort((a,b)=>name(a).localeCompare(name(b),'ru',{numeric:true}));
-    return paged(ids,i=>row(name(i),clinic(T[i]),hashFor([...path,i])),'Список участников пока пуст.');
+    return paged(ids,i=>{
+      const trainee = T[i];
+      const details = [clinic(trainee), distributorPaymentLabel(trainee)].filter(Boolean).join(' · ');
+      return row(name(i),details,hashFor([...path,i]));
+    },'Список участников пока пуст.');
   }
   function doctorSummary(t) {
     const d = t.data;
@@ -1410,7 +1421,7 @@ function createAndreyView() {
     const title=['Выберите направление','Курсы · '+tracks[path[0]],'Участники курса',t?name(+path[2]):'',sections[path[3]]][depth];
     let context='';
     if (depth===2) context=cap(c.course)+' · '+persons(people(members.get(c.course)));
-    if (depth===3) context=clinic(t)+' · '+cap(c.course);
+    if (depth===3) context=[clinic(t),cap(c.course),distributorPaymentLabel(t)].filter(Boolean).join(' · ');
     if (depth===4) context=name(+path[2])+' · '+clinic(t)+' · '+dLabel(t.date);
     const back=depth?hashFor(path.slice(0,-1)):'#views';
     $('#aj-steps').innerHTML=labels.map((label,i)=>i<depth ? `<li class="done"><a href="${hashFor(path.slice(0,i))}">${label}</a></li>` : `<li><span ${i===depth?'aria-current="step"':''}>${label}</span></li>`).join('');
